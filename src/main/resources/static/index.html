@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponto Inteligente - Painel</title>
+    <link rel="icon" type="image/png" href="icone.png">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --green: #10b981;
+            --red: #ef4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 2rem; }
+        
+        header { text-align: center; margin-bottom: 2rem; }
+        header h1 { color: var(--primary); font-size: 2.5rem; }
+        header p { color: #64748b; font-size: 1.1rem; }
+
+        .container {
+            max-width: 1000px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+        }
+
+        .section-title { font-size: 1.5rem; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+
+        .spots-grid { display: flex; flex-direction: column; gap: 1rem; }
+        .spot-card {
+            background: var(--card-bg); padding: 1.5rem; border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-left: 5px solid #cbd5e1;
+            display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s;
+        }
+        .spot-card:hover { transform: translateY(-2px); }
+        .spot-card.livre { border-left-color: var(--green); }
+        .spot-card.ocupada { border-left-color: var(--red); }
+        
+        .spot-info h3 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+        .spot-info p { font-size: 0.9rem; color: #64748b; }
+        
+        .badge { padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+        .badge.livre { background: #d1fae5; color: #065f46; }
+        .badge.ocupada { background: #fee2e2; color: #991b1b; }
+
+        .form-container { background: var(--card-bg); padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+        
+        button {
+            width: 100%; padding: 0.75rem; background: var(--primary); color: white;
+            border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #1d4ed8; }
+
+        .calls-list { margin-top: 2rem; background: var(--card-bg); padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: #64748b; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🅿️ Ponto Inteligente</h1>
+        <p>Gerenciamento de Embarque - Senac Nações Unidas</p>
+    </header>
+
+    <div class="container">
+        <div>
+            <h2 class="section-title">Status das Baias</h2>
+            <div class="spots-grid" id="lista-pontos">
+                <p>Carregando pontos...</p>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="section-title">Nova Chamada</h2>
+            <div class="form-container">
+                <form id="form-chamada">
+                    <div class="form-group">
+                        <label>Ponto de Embarque:</label>
+                        <select id="select-ponto" required>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nome do Passageiro:</label>
+                        <input type="text" id="input-nome" required placeholder="Ex: Matheus">
+                    </div>
+                    <div class="form-group">
+                        <label>Placa do Veículo:</label>
+                        <input type="text" id="input-placa" required placeholder="Ex: ABC1D23">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Veículo:</label>
+                        <select id="select-tipo">
+                            <option value="CARRO">Carro</option>
+                            <option value="MOTO">Moto</option>
+                            <option value="VAN">Van</option>
+                        </select>
+                    </div>
+                    <button type="submit">Registrar Chamada</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="calls-list" style="max-width: 1000px; margin: 2rem auto 0;">
+        <h2 class="section-title">Últimas Chamadas Registradas</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Passageiro</th>
+                    <th>Placa</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="tabela-chamadas">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+                // --- PROTEÇÃO DE ROTA ---
+                if (sessionStorage.getItem('logado') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        const API_URL = '/api/v1';
+
+        // --- 1. CARREGAR OS PONTOS (GET) ---
+        async function carregarPontos() {
+            try {
+                const response = await fetch(`${API_URL}/spots`);
+                const pontos = await response.json();
+                
+                const container = document.getElementById('lista-pontos');
+                const selectPonto = document.getElementById('select-ponto');
+                
+                container.innerHTML = '';
+                selectPonto.innerHTML = '';
+
+                pontos.forEach(ponto => {
+                    const isLivre = ponto.status === 'LIVRE';
+                    const corClasse = isLivre ? 'livre' : 'ocupada';
+                    
+                    container.innerHTML += `
+                        <div class="spot-card ${corClasse}">
+                            <div class="spot-info">
+                                <h3>${ponto.nome}</h3>
+                                <p>${ponto.endereco}</p>
+                            </div>
+                            <span class="badge ${corClasse}">${ponto.status}</span>
+                        </div>
+                    `;
+
+                    if (isLivre) {
+                        selectPonto.innerHTML += `<option value="${ponto.id}">${ponto.nome} (LIVRE)</option>`;
+                    }
+                });
+            } catch (error) {
+                console.error("Erro ao carregar pontos:", error);
+            }
+        }
+
+        // --- 2. CARREGAR AS CHAMADAS (GET) ---
+        async function carregarChamadas() {
+            try {
+                const response = await fetch(`${API_URL}/boarding-calls`);
+                const chamadas = await response.json();
+                
+                const tbody = document.getElementById('tabela-chamadas');
+                tbody.innerHTML = '';
+
+                if (chamadas.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Nenhuma chamada registrada.</td></tr>';
+                    return;
+                }
+
+                chamadas.forEach(chamada => {
+                    let botoes = '-';
+                    
+                    if (chamada.status === 'AGUARDANDO') {
+                        botoes = `
+                            <button onclick="concluirChamada(${chamada.id})" style="background: var(--green); width: auto; padding: 0.4rem 0.8rem; font-size: 0.8rem; margin: 0; margin-right: 5px;">Concluir</button>
+                            <button onclick="cancelarChamada(${chamada.id})" style="background: var(--red); width: auto; padding: 0.4rem 0.8rem; font-size: 0.8rem; margin: 0;">Cancelar</button>
+                        `;
+                    }
+
+                    let corStatus = '#64748b';
+                    if (chamada.status === 'AGUARDANDO') corStatus = 'var(--primary)';
+                    if (chamada.status === 'CONCLUIDA') corStatus = 'var(--green)';
+                    if (chamada.status === 'CANCELADA') corStatus = 'var(--red)';
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${chamada.id}</td>
+                            <td>${chamada.nome}</td>
+                            <td>${chamada.placa}</td>
+                            <td style="color: ${corStatus}; font-weight: bold;">${chamada.status}</td>
+                            <td>${botoes}</td>
+                        </tr>
+                    `;
+                });
+            } catch (error) {
+                console.error("Erro ao carregar chamadas:", error);
+            }
+        }
+
+        // --- 3. REGISTRAR CHAMADA (POST) ---
+        document.getElementById('form-chamada').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const dados = {
+                pontoId: parseInt(document.getElementById('select-ponto').value),
+                nome: document.getElementById('input-nome').value,
+                placa: document.getElementById('input-placa').value.toUpperCase(),
+                tipoVeiculo: document.getElementById('select-tipo').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/boarding-calls`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+
+                if (response.ok) {
+                    alert("Chamada registrada com sucesso!");
+                    document.getElementById('form-chamada').reset();
+                    carregarPontos();
+                    carregarChamadas(); 
+                } else {
+                    const erro = await response.json();
+                    alert(`Erro: ${erro.message || 'Falha ao registrar'}`);
+                }
+            } catch (error) {
+                console.error("Erro:", error);
+            }
+        });
+
+        // --- 4. CANCELAR CHAMADA (PATCH) ---
+        async function cancelarChamada(id) {
+            if (!confirm("Tem certeza que deseja cancelar esta chamada?")) return;
+
+            try {
+                const response = await fetch(`${API_URL}/boarding-calls/${id}/cancel`, {
+                    method: 'PATCH'
+                });
+
+                if (response.ok) {
+                    carregarChamadas(); 
+                    carregarPontos();   
+                } else {
+                    alert("Esta chamada já foi cancelada ou expirou.");
+                    carregarChamadas(); 
+                    carregarPontos();   
+                }
+            } catch (error) {
+                console.error("Erro:", error);
+            }
+        }
+
+        // --- 5. CONCLUIR CHAMADA (PATCH) ---
+        async function concluirChamada(id) {
+            if (!confirm("Confirmar que o passageiro embarcou e finalizar a chamada?")) return;
+
+            try {
+                const response = await fetch(`${API_URL}/boarding-calls/${id}/conclude`, {
+                    method: 'PATCH'
+                });
+
+                if (response.ok) {
+                    carregarChamadas(); 
+                    carregarPontos();   
+                } else {
+                     alert("Esta chamada já foi concluída ou expirou.");
+                    carregarChamadas(); 
+                    carregarPontos(); 
+                }
+            } catch (error) {
+                console.error("Erro:", error);
+            }
+        }
+
+        carregarPontos();
+        carregarChamadas();
+      </script>
+
+    <!-- Botão Sair -->
+    <button onclick="sair()" style="position: absolute; top: 20px; right: 20px; background: #ef4444; width: auto; padding: 0.5rem 1rem; color: white; border-radius: 6px; cursor: pointer; font-weight: bold;">Sair</button>
+
+    <script>
+        function sair() {
+            sessionStorage.removeItem('logado');
+            window.location.href = 'login.html';
+        }
+    </script>
+    
+</body>
+</html>
