@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 24/11/2026 às 00:57
+-- Tempo de geração: 27/11/2026 às 05:02
 -- Versão do servidor: 10.11.16-MariaDB
 -- Versão do PHP: 8.5.12
 
@@ -84,7 +84,8 @@ INSERT INTO `usuarios` (`id`, `nome`, `email`, `senha`, `data_cadastro`) VALUES
 (1, 'Isaac Marinho', 'isaac@email.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '2026-10-08 20:55:57'),
 (2, 'Joao Silva', 'joao@email.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '2026-10-08 20:55:57'),
 (3, 'Maria Souza', 'maria@email.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '2026-10-08 20:55:57'),
-(5, 'Aaron', 'aarondaikondo@gmail.com', '$2a$10$psMeE05czI6nkJCwlDdZru17O9IF.Vpv1tIyvtDsb5wwOmSfp7y5y', '2026-11-23 23:40:54');
+(5, 'Aaron', 'aarondaikondo@gmail.com', '$2a$10$psMeE05czI6nkJCwlDdZru17O9IF.Vpv1tIyvtDsb5wwOmSfp7y5y', '2026-11-23 23:40:54'),
+(6, 'Teste', 'teste@gmail.com', '$2a$10$Vjf4vjNQ4tt2SMm2d21dPOgJ7f.980xsI2K383zOxRojnUp64qcwK', '2026-11-27 03:54:34');
 
 --
 -- Índices para tabelas despejadas
@@ -131,7 +132,7 @@ ALTER TABLE `pontos`
 -- AUTO_INCREMENT de tabela `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restrições para tabelas despejadas
