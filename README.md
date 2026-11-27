@@ -4,6 +4,14 @@ Sistema Fullstack desenvolvido para gerenciar pontos de embarque (vagas de estac
 
 <img src="images/tela-inicial.png" alt="Tela do Sistema" width="1200">
 
+## 🔑 Acesso para Teste (Demo)
+Para facilitar a avaliação do projeto, você pode utilizar a conta de demonstração abaixo:
+
+- **E-mail:** `teste@gmail.com`
+- **Senha:** `123456`
+
+*(Você também pode criar uma nova conta pela tela de registro).*
+
 ## 🛠️ Tecnologias Utilizadas
 - **Backend:** Java 17, Spring Boot, Spring JDBC, Spring Validation, Spring Security Crypto.
 - **Banco de Dados:** MySQL (XAMPP).
@@ -42,7 +50,7 @@ Sistema Fullstack desenvolvido para gerenciar pontos de embarque (vagas de estac
 ### 4. Acessar o Frontend
 Abra o seu navegador e acesse:
 👉 **http://localhost:8080/login.html**
-*(Crie uma conta na tela de cadastro para acessar o sistema).*
+*(Você pode criar uma nova conta na tela de cadastro ou usar a conta de teste informada acima).*
 
 ## 📌 Endpoints da API (Para testes no Postman/Insomnia)
 - `POST /api/v1/auth/login` - Autentica um usuário.
